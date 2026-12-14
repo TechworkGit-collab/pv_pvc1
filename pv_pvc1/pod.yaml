@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: tiktok-pod
+spec:
+  containers:
+  - name: titok-container
+    image: sonambewafaa/photos-app:v2
+    ports:
+    - containerPort: 8501
+    volumeMounts: 
+    - mountPath: /app/photos
+      name: tiktok-volume  
+
+  volumes:
+  - name: tiktok-volume
+    persistentVolumeClaim: 
+      claimName: tiktok-pvc
+   

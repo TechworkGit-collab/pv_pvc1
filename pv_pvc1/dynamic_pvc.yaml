@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: 
+  name: dynamic-pvc
+spec:
+  storageClassName: azurefile
+  resources:
+      requests:       #map of string so that storage comes
+        storage: 5Gi
+  volumeMode: Filesystem
+  accessModes:
+  - ReadWriteMany   
+
+

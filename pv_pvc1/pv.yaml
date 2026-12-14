@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: tiktok-pv 
+spec:
+  storageClassName: tiktok-photos
+  accessModes:
+  - ReadWriteMany
+  volumeMode: Filesystem
+  azureFile:
+    secretName: tiktok-cred
+    shareName: tiktokstorage
+  capacity: 
+    storage: 4Gi  
